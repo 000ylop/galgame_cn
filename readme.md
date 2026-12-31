@@ -220,3 +220,9 @@ touch ../readme.md &&
   <figcaption>AI汉化Galgame/SLG游戏资源，免费下载持续更新</figcaption>
 </figure>
 
+<figure class="image">
+  <a href="https://game.sakugal.org/">
+    <img src="res\393938d89e3c182a51f54c3b31396646.webp" alt="game.sakugal.org"></img>
+  </a>
+  <figcaption>SakuGAL，免费galgame资源分享，每日更新</figcaption>
+</figure>
