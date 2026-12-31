@@ -211,18 +211,18 @@ touch ../readme.md &&
   <figcaption>南+ South Plus</figcaption>
 </figure>
 
-[![acgndog.com](res\58c0a765b2373cce0460a2bbfdecc933.webp)](https://www.acgndog.com/)
+[![acgndog.com](res/58c0a765b2373cce0460a2bbfdecc933.webp)](https://www.acgndog.com/)
 
 <figure class="image">
   <a href="https://acgll.xyz">
-    <img src="res\bc099fb8fbf5cc20e3ac0ebe1f26c094.webp" alt="acgll.xyz"></img>
+    <img src="res/bc099fb8fbf5cc20e3ac0ebe1f26c094.webp" alt="acgll.xyz"></img>
   </a>
   <figcaption>AI汉化Galgame/SLG游戏资源，免费下载持续更新</figcaption>
 </figure>
 
 <figure class="image">
   <a href="https://game.sakugal.org/">
-    <img src="res\393938d89e3c182a51f54c3b31396646.webp" alt="game.sakugal.org"></img>
+    <img src="res/393938d89e3c182a51f54c3b31396646.webp" alt="game.sakugal.org"></img>
   </a>
   <figcaption>SakuGAL，免费galgame资源分享，每日更新</figcaption>
 </figure>

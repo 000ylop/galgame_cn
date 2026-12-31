@@ -3,11 +3,12 @@
 import asyncio
 import hashlib
 from pathlib import Path
+from typing import Annotated
 
 import typer
 import zendriver as zd
 from loguru import logger
-
+from zendriver.core.connection import ProtocolException
 
 app = typer.Typer()
 
@@ -35,7 +36,7 @@ async def worker(browser: zd.Browser, url: str, caption: str | None):
     # Some pages may never reach the state, so ignore timeout errors.
     try:
         await page.wait_for_ready_state("interactive", timeout=10)
-    except Exception as e:
+    except TimeoutError as e:
         logger.warning(
             "Failed waiting for ready state for {}: {}",
             url,
@@ -47,7 +48,7 @@ async def worker(browser: zd.Browser, url: str, caption: str | None):
 
     title = page.title
 
-    filename = Path("res") / screenshot_name(url)
+    filename = "/".join(["res", screenshot_name(url)])
 
     logger.info(
         "Saving screenshot for {} -> {}",
@@ -60,7 +61,7 @@ async def worker(browser: zd.Browser, url: str, caption: str | None):
             filename=str(filename),
             format="webp",
         )
-    except Exception:
+    except OSError, ValueError, ProtocolException, TimeoutError:
         logger.exception(
             "Failed saving screenshot for {}",
             url,
@@ -174,30 +175,39 @@ async def main_async(
 
 @app.command()
 def run(
-    sites: Path = typer.Option(
-        ...,
-        "--sites",
-        "-s",
-        exists=True,
-        file_okay=True,
-        dir_okay=False,
-        help="Input file containing URLs",
-    ),
-    output: Path = typer.Option(
-        ...,
-        "--output",
-        "-o",
-        exists=True,
-        file_okay=True,
-        dir_okay=False,
-        help="Output markdown file",
-    ),
-    proxy: str | None = typer.Option(
-        None,
-        "--proxy",
-        "-p",
-        help="Proxy server, example http://127.0.0.1:8080",
-    ),
+    sites: Annotated[
+        Path,
+        typer.Option(
+            ...,
+            "--sites",
+            "-s",
+            exists=True,
+            file_okay=True,
+            dir_okay=False,
+            help="Input file containing URLs",
+        ),
+    ],
+    output: Annotated[
+        Path,
+        typer.Option(
+            ...,
+            "--output",
+            "-o",
+            exists=True,
+            file_okay=True,
+            dir_okay=False,
+            help="Output markdown file",
+        ),
+    ],
+    proxy: Annotated[
+        str | None,
+        typer.Option(
+            None,
+            "--proxy",
+            "-p",
+            help="Proxy server, example http://127.0.0.1:8080",
+        ),
+    ] = None,
 ):
     """Capture screenshots from URLs and generate markdown."""
 
